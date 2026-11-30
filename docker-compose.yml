@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: senti-db
+    environment:
+      POSTGRES_DB: senti_trend
+      POSTGRES_USER: senti
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-senti123}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U senti -d senti_trend"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  algo:
+    build: ./algo
+    container_name: senti-algo
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  backend:
+    build: ./backend
+    container_name: senti-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/senti_trend
+      SPRING_DATASOURCE_USERNAME: senti
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-senti123}
+      ALGO_BASE_URL: http://algo:8000
+      DEMO_MODE: ${DEMO_MODE:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+      algo:
+        condition: service_started
+    volumes:
+      - ./backend/data:/data:ro
+    ports:
+      - "8081:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: senti-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  db-data:

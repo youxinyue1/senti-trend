@@ -1,0 +1,20 @@
+target/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.log
+.env
+.idea/
+.vscode/
+*.class
+.DS_Store
+data/
+
+docs/experiments/demo_import/
+
+# 界面截图与评测产物不入库（本地保留，需复现时用脚本重新生成）
+预览截图/
+docs/experiments/weibo_senti_100k/
+docs/s1_dashboard.png
+docs/s2_dashboard_oneclick.jpg
