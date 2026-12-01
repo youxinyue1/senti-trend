@@ -1,0 +1,62 @@
+[
+  {
+    "case": "health",
+    "path": "/api/health",
+    "concurrency": 10,
+    "total": 1000,
+    "success": 1000,
+    "fail": 0,
+    "elapsed_s": 0.65,
+    "qps": 1538.9,
+    "avg_ms": 6.4,
+    "p50_ms": 6.2,
+    "p95_ms": 8.8,
+    "p99_ms": 13.6,
+    "max_ms": 24.9
+  },
+  {
+    "case": "ranking",
+    "path": "/api/dashboard/ranking",
+    "concurrency": 10,
+    "total": 1000,
+    "success": 1000,
+    "fail": 0,
+    "elapsed_s": 0.72,
+    "qps": 1396.2,
+    "avg_ms": 6.9,
+    "p50_ms": 6.0,
+    "p95_ms": 8.8,
+    "p99_ms": 71.9,
+    "max_ms": 75.1
+  },
+  {
+    "case": "task_list",
+    "path": "/api/collect/tasks",
+    "concurrency": 10,
+    "total": 1000,
+    "success": 1000,
+    "fail": 0,
+    "elapsed_s": 0.61,
+    "qps": 1648.7,
+    "avg_ms": 5.8,
+    "p50_ms": 5.6,
+    "p95_ms": 7.9,
+    "p99_ms": 14.4,
+    "max_ms": 18.1
+  },
+  {
+    "case": "ranking_c50",
+    "path": "/api/dashboard/ranking",
+    "concurrency": 50,
+    "total": 3000,
+    "success": 3000,
+    "fail": 0,
+    "elapsed_s": 1.76,
+    "qps": 1703.4,
+    "avg_ms": 28.0,
+    "p50_ms": 28.5,
+    "p95_ms": 34.6,
+    "p99_ms": 38.4,
+    "max_ms": 43.7
+  }
+]
