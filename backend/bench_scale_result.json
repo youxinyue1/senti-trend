@@ -1,0 +1,77 @@
+[
+  {
+    "level": 10023,
+    "mode": "完整采集链路",
+    "collect_s": 189.0,
+    "stored": 8593,
+    "post_total": 8616,
+    "ingest_per_s": 45.47,
+    "status": "SUCCESS",
+    "ranking": {
+      "qps": 944.8,
+      "avg_ms": 10.2,
+      "p95_ms": 21.6,
+      "p99_ms": 54.7,
+      "success": 1000,
+      "fail": 0
+    },
+    "tasks": {
+      "qps": 433.1,
+      "avg_ms": 21.1,
+      "p95_ms": 79.8,
+      "p99_ms": 108.0,
+      "success": 1000,
+      "fail": 0
+    }
+  },
+  {
+    "level": 50023,
+    "mode": "批量导入构造规模",
+    "collect_s": null,
+    "stored": 50000,
+    "post_total": 50023,
+    "ingest_per_s": null,
+    "status": null,
+    "ranking": {
+      "qps": 1361.5,
+      "avg_ms": 6.2,
+      "p95_ms": 10.5,
+      "p99_ms": 18.8,
+      "success": 1000,
+      "fail": 0
+    },
+    "tasks": {
+      "qps": 1347.0,
+      "avg_ms": 6.4,
+      "p95_ms": 11.3,
+      "p99_ms": 24.3,
+      "success": 1000,
+      "fail": 0
+    }
+  },
+  {
+    "level": 100023,
+    "mode": "批量导入构造规模",
+    "collect_s": null,
+    "stored": 100000,
+    "post_total": 100023,
+    "ingest_per_s": null,
+    "status": null,
+    "ranking": {
+      "qps": 1354.1,
+      "avg_ms": 5.9,
+      "p95_ms": 10.3,
+      "p99_ms": 21.1,
+      "success": 1000,
+      "fail": 0
+    },
+    "tasks": {
+      "qps": 1406.3,
+      "avg_ms": 6.2,
+      "p95_ms": 10.1,
+      "p99_ms": 22.6,
+      "success": 1000,
+      "fail": 0
+    }
+  }
+]
