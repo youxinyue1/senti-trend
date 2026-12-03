@@ -20,13 +20,17 @@ import threading
 import time
 import urllib.request
 
-PSQL = r"D:\pgsql\bin\psql.exe"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# 以下路径均可用环境变量覆盖，默认值与开发机一致，克隆后无需改代码即可运行
+PSQL = os.environ.get("SENTI_PSQL", r"D:\pgsql\bin\psql.exe")
 DB_ARGS = [PSQL, "-h", "127.0.0.1", "-U", "senti", "-d", "senti_trend"]
-ENV = dict(os.environ, PGPASSWORD="senti123")
-BASE = "http://127.0.0.1:8081"
-DATA_DIR = r"D:\senti-data"
-ORIG_ENDPOINT = "D:/senti-data/seed_posts.csv"
-OUT = r"c:\Users\尤新越\Desktop\new-chat\senti-trend\backend\bench_scale_result.json"
+ENV = dict(os.environ, PGPASSWORD=os.environ.get("SENTI_PGPASSWORD", "senti123"))
+BASE = os.environ.get("SENTI_BASE", "http://127.0.0.1:8081")
+DATA_DIR = os.environ.get("SENTI_DATA_DIR", r"D:\senti-data")
+ORIG_ENDPOINT = os.environ.get("SENTI_ORIG_ENDPOINT", "D:/senti-data/seed_posts.csv")
+# 输出固定写回脚本所在目录，避免写死个人桌面路径
+OUT = os.environ.get("SENTI_BENCH_OUT", os.path.join(HERE, "bench_scale_result.json"))
 
 LEVELS = [10000, 50000, 100000]
 random.seed(20261108)

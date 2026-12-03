@@ -4,13 +4,15 @@ senti-trend 后端接口压测脚本（报告 §6.2 数据来源）
 用法: python bench.py
 输出: bench_result.json + 控制台表格
 """
+import argparse
 import json
+import os
 import statistics
 import threading
 import time
 import urllib.request
 
-BASE = "http://127.0.0.1:8081"
+BASE = os.environ.get("SENTI_BASE", "http://127.0.0.1:8081")
 
 # (名称, 路径, 并发数, 每线程请求数)
 CASES = [
@@ -64,9 +66,33 @@ def run_case(name, path, conc, per_thread):
     }
 
 
+def _parse_args():
+    global BASE
+    ap = argparse.ArgumentParser(description="senti-trend 后端接口压测")
+    ap.add_argument("--base", default=BASE, help="服务地址，默认取环境变量 SENTI_BASE")
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                  "bench_result.json"),
+                    help="结果输出路径")
+    args = ap.parse_args()
+    BASE = args.base.rstrip("/")
+    return args
+
+
+def warmup(n=10):
+    """预热：剔除首次建连、线程池初始化等冷启动开销，使首轮数据可比"""
+    for _ in range(n):
+        try:
+            with urllib.request.urlopen(BASE + "/api/health", timeout=5) as r:
+                r.read()
+        except Exception:
+            pass
+
+
 def main():
+    args = _parse_args()
+    warmup()
     results = [run_case(*c) for c in CASES]
-    with open("bench_result.json", "w", encoding="utf-8") as f:
+    with open(args.out, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
     hdr = f"{'case':<14}{'conc':>5}{'total':>7}{'ok':>7}{'fail':>5}{'qps':>9}{'avg':>8}{'p50':>8}{'p95':>8}{'p99':>8}{'max':>9}"
     print(hdr)
