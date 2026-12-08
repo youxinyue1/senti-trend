@@ -1,0 +1,29 @@
+{
+  "available": true,
+  "source": "docs/experiments/weibo_senti_100k/metrics.json",
+  "dataset": "weibo_senti_100k（公开微博情感语料）",
+  "sample": 119988,
+  "elapsedSeconds": 60.2,
+  "sentiment": {
+    "labelRatio": { "POS": 0.2388, "NEU": 0.6899, "NEG": 0.0713 },
+    "nonNeuRatio": 0.3101,
+    "needLlmRatio": 0.9194,
+    "binaryAccuracyOnNonNeu": 0.6649,
+    "macroP": 0.6891,
+    "macroR": 0.6358,
+    "macroF1": 0.6247,
+    "perClass": {
+      "POS": { "precision": 0.6442, "recall": 0.8903, "f1": 0.7475 },
+      "NEG": { "precision": 0.7341, "recall": 0.3812, "f1": 0.5018 }
+    }
+  },
+  "cluster": {
+    "sample": 20000,
+    "similarityThreshold": 0.6,
+    "minClusterSize": 5,
+    "publishedClusters": 9,
+    "fragmentRatio": 0.982,
+    "meanClusterSize": 71.67,
+    "elapsedSeconds": 61.2
+  }
+}
